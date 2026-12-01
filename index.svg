@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="100%" height="100%">
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <xhtml:body style="margin:0;padding:0;width:100%;height:100%;overflow:hidden;">
+      <xhtml:link rel="preconnect" href="https://fonts.googleapis.com"/>
+      <xhtml:link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+      <xhtml:link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet"/>
+      <xhtml:style>
+        * {
+          box-sizing: border-box;
+          user-select: none;
+          -webkit-user-select: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        html, body {
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          background-color: #1e1e1e;
+          font-family: 'Press Start 2P', monospace;
+          touch-action: none;
+        }
+
+        #game-container {
+          position: relative;
+          width: 100vw;
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        }
+
+        canvas {
+          display: block;
+          width: 100%;
+          height: 100%;
+          image-rendering: pixelated;
+          cursor: crosshair;
+        }
+
+        .mc-btn {
+          font-family: 'Press Start 2P', monospace;
+          font-size: clamp(11px, 2vw, 15px);
+          color: #ffffff;
+          text-shadow: 2px 2px 0px #3f3f3f;
+          background-color: #7c7c7c;
+          border: 3px solid #000000;
+          box-shadow:
+            inset 3px 3px 0px #b8b8b8,
+            inset -3px -3px 0px #4b4b4b,
+            0px 4px 0px rgba(0, 0, 0, 0.5);
+          padding: 12px 18px;
+          cursor: pointer;
+          transition: transform 0.05s ease, background-color 0.1s ease;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+        }
+
+        .mc-btn:hover {
+          background-color: #8c9eff;
+          box-shadow:
+            inset 3px 3px 0px #bdc6ff,
+            inset -3px -3px 0px #4f5ba8,
+            0px 4px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        .mc-btn:active {
+          transform: translateY(3px);
+          box-shadow:
+            inset 2px 2px 0px #4b4b4b,
+            inset -2px -2px 0px #b8b8b8;
+        }
+
+        .mc-btn-green {
+          background-color: #3b8526;
+          box-shadow:
+            inset 3px 3px 0px #6cc349,
+            inset -3px -3px 0px #225413,
+            0px 4px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        .mc-btn-green:hover {
+          background-color: #4aa331;
+          box-shadow:
+            inset 3px 3px 0px #84e05f,
+            inset -3px -3px 0px #2b6918,
+            0px 4px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        .mc-btn-red {
+          background-color: #a82828;
+          box-shadow:
+            inset 3px 3px 0px #e05353,
+            inset -3px -3px 0px #631313,
+            0px 4px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        .mc-btn-red:hover {
+          background-color: #c73232;
+        }
+
+        #hud-bar {
+          position: absolute;
+          top: 12px;
+          left: 12px;
+          right: 12px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+          pointer-events: none;
+          z-index: 10;
+        }
+
+        .hud-panel {
+          background: rgba(24, 24, 24, 0.82);
+          border: 3px solid #000;
+          box-shadow: inset 2px 2px 0px #555, inset -2px -2px 0px #111;
+          padding: 8px 12px;
+          color: #fff;
+          font-size: clamp(9px, 1.6vw, 13px);
+          text-shadow: 2px 2px 0px #000;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          pointer-events: auto;
+        }
+
+        .hud-highlight {
+          color: #ffea00;
+        }
+
+        .hud-green {
+          color: #55ff55;
+        }
+
+        .hud-red {
+          color: #ff5555;
+        }
+
+        #bottom-controls {
+          position: absolute;
+          bottom: 12px;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          gap: 10px;
+          z-index: 10;
+          pointer-events: auto;
+        }
+
+        .mc-btn-sm {
+          padding: 8px 12px;
+          font-size: clamp(9px, 1.4vw, 11px);
+        }
+
+        .overlay-screen {
+          position: absolute;
+          inset: 0;
+          background: rgba(15, 18, 15, 0.78);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 20;
+          padding: 16px;
+        }
+
+        .mc-dialog {
+          background-color: #c6c6c6;
+          border: 4px solid #000000;
+          box-shadow:
+            inset 4px 4px 0px #ffffff,
+            inset -4px -4px 0px #555555,
+            0px 10px 25px rgba(0, 0, 0, 0.75);
+          max-width: 580px;
+          width: 100%;
+          padding: 24px 20px;
+          text-align: center;
+          color: #222222;
+        }
+
+        .mc-title {
+          font-size: clamp(16px, 3vw, 24px);
+          color: #2d2d2d;
+          text-shadow: 2px 2px 0px #ffffff;
+          margin-bottom: 10px;
+          line-height: 1.4;
+        }
+
+        .mc-subtitle {
+          font-family: 'VT323', monospace;
+          font-size: clamp(20px, 3.2vw, 26px);
+          color: #3b3b3b;
+          margin-bottom: 18px;
+          line-height: 1.25;
+        }
+
+        .level-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .level-card {
+          background: #8b8b8b;
+          border: 3px solid #000;
+          box-shadow: inset 2px 2px 0px #b9b9b9, inset -2px -2px 0px #525252;
+          padding: 10px 8px;
+          color: #fff;
+          text-shadow: 1px 1px 0px #000;
+          font-size: clamp(9px, 1.5vw, 11px);
+          cursor: pointer;
+          transition: background 0.1s;
+        }
+
+        .level-card:hover, .level-card.selected {
+          background: #3b8526;
+          box-shadow: inset 2px 2px 0px #6cc349, inset -2px -2px 0px #225413;
+        }
+
+        .level-card span {
+          display: block;
+          font-family: 'VT323', monospace;
+          font-size: 17px;
+          color: #e2e2e2;
+          margin-top: 4px;
+        }
+
+        .stats-box {
+          background: #383838;
+          border: 3px solid #000;
+          box-shadow: inset 2px 2px 0px #1e1e1e, inset -2px -2px 0px #5c5c5c;
+          padding: 14px;
+          margin-bottom: 18px;
+          color: #fff;
+          font-size: clamp(10px, 1.8vw, 13px);
+          line-height: 1.9;
+        }
+
+        .hidden {
+          display: none !important;
+        }
+
+        #hint-banner {
+          position: absolute;
+          top: 62px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: rgba(0, 0, 0, 0.65);
+          color: #fff;
+          font-family: 'VT323', monospace;
+          font-size: clamp(16px, 2.5vw, 21px);
+          padding: 4px 14px;
+          border: 2px solid #444;
+          pointer-events: none;
+          z-index: 9;
+          white-space: nowrap;
+        }
+      </xhtml:style>
+
+      <xhtml:div id="game-container">
+        <xhtml:div id="hud-bar">
+          <xhtml:div class="hud-panel">
+            <xhtml:span>LVL <xhtml:span id="hud-level" class="hud-highlight">1</xhtml:span>/4</xhtml:span>
+            <xhtml:span>SCORE: <xhtml:span id="hud-score" class="hud-green">0</xhtml:span></xhtml:span>
+            <xhtml:span>GOAL: <xhtml:span id="hud-goal" class="hud-highlight">300</xhtml:span></xhtml:span>
+          </xhtml:div>
+          <xhtml:div class="hud-panel">
+            <xhtml:span>ARROWS: <xhtml:span id="hud-arrows" class="hud-highlight">10</xhtml:span></xhtml:span>
+            <xhtml:span>COMBO: <xhtml:span id="hud-combo" class="hud-red">x1</xhtml:span></xhtml:span>
+            <xhtml:span>BEST: <xhtml:span id="hud-best" class="hud-highlight">0</xhtml:span></xhtml:span>
+          </xhtml:div>
+        </xhtml:div>
+
+        <xhtml:div id="hint-banner">DRAG BACK OR HOLD CLICK / SPACE TO DRAW BOW &bull; RELEASE TO SHOOT</xhtml:div>
+
+        <xhtml:canvas id="gameCanvas"></xhtml:canvas>
+
+        <xhtml:div id="bottom-controls">
+          <xhtml:button id="btn-sound" class="mc-btn mc-btn-sm" title="Toggle Sound">SFX: ON</xhtml:button>
+          <xhtml:button id="btn-restart-level" class="mc-btn mc-btn-sm">RETRY</xhtml:button>
+          <xhtml:button id="btn-menu" class="mc-btn mc-btn-sm">LEVELS</xhtml:button>
+        </xhtml:div>
+
+        <xhtml:div id="start-modal" class="overlay-screen">
+          <xhtml:div class="mc-dialog">
+            <xhtml:div class="mc-title">MINECRAFT BOW &amp; ARROW</xhtml:div>
+            <xhtml:div class="mc-subtitle">Plains Biome Fast-Moving Target Range</xhtml:div>
+
+            <xhtml:div class="level-grid" id="level-selector">
+              <xhtml:div class="level-card selected" data-level="0">
+                SCREEN 1: PLAINS
+                <xhtml:span>Steady Vertical Targets</xhtml:span>
+              </xhtml:div>
+              <xhtml:div class="level-card" data-level="1">
+                SCREEN 2: FAST TARGETS
+                <xhtml:span>High-Speed Dual Targets</xhtml:span>
+              </xhtml:div>
+              <xhtml:div class="level-card" data-level="2">
+                SCREEN 3: WIND &amp; WAVE
+                <xhtml:span>Erratic Wave &amp; Breeze</xhtml:span>
+              </xhtml:div>
+              <xhtml:div class="level-card" data-level="3">
+                SCREEN 4: GAUNTLET
+                <xhtml:span>3 Fast Targets + Wind</xhtml:span>
+              </xhtml:div>
+            </xhtml:div>
+
+            <xhtml:div class="stats-box">
+              <xhtml:div>BULLSEYE CENTER: <xhtml:span class="hud-red">+100 PTS</xhtml:span></xhtml:div>
+              <xhtml:div>INNER RING: <xhtml:span class="hud-highlight">+50 PTS</xhtml:span> &bull; OUTER: <xhtml:span class="hud-green">+25 PTS</xhtml:span></xhtml:div>
+              <xhtml:div>HIGH SCORE: <xhtml:span id="menu-highscore" class="hud-highlight">0</xhtml:span></xhtml:div>
+            </xhtml:div>
+
+            <xhtml:button id="btn-start-game" class="mc-btn mc-btn-green" style="width: 100%;">
+              PLAY ARCHERY
+            </xhtml:button>
+          </xhtml:div>
+        </xhtml:div>
+
+        <xhtml:div id="result-modal" class="overlay-screen hidden">
+          <xhtml:div class="mc-dialog">
+            <xhtml:div id="result-title" class="mc-title">STAGE CLEARED!</xhtml:div>
+            <xhtml:div id="result-subtitle" class="mc-subtitle">Great shooting in the Plains Biome!</xhtml:div>
+
+            <xhtml:div class="stats-box">
+              <xhtml:div>STAGE SCORE: <xhtml:span id="res-score" class="hud-green">0</xhtml:span></xhtml:div>
+              <xhtml:div>TARGET GOAL: <xhtml:span id="res-goal" class="hud-highlight">300</xhtml:span></xhtml:div>
+              <xhtml:div>BULLSEYES HIT: <xhtml:span id="res-bullseyes" class="hud-red">0</xhtml:span></xhtml:div>
+              <xhtml:div>TOTAL SCORE: <xhtml:span id="res-total" class="hud-highlight">0</xhtml:span></xhtml:div>
+            </xhtml:div>
+
+            <xhtml:div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <xhtml:button id="btn-result-retry" class="mc-btn mc-btn-red">RETRY STAGE</xhtml:button>
+              <xhtml:button id="btn-result-next" class="mc-btn mc-btn-green">NEXT SCREEN &gt;&gt;</xhtml:button>
+            </xhtml:div>
+          </xhtml:div>
+        </xhtml:div>
+      </xhtml:div>
+
+      <xhtml:script><![CDATA[
+        (function () {
+          'use strict';
+
+          // ==========================================
+          // 1. WEB AUDIO API SOUND SYNTHESIZER
+          // ==========================================
+          class SoundFX {
+            constructor() {
+              this.enabled = true;
+              this.ctx = null;
+            }
+
+            init() {
+              if (!this.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                  this.ctx = new AudioCtx();
+                }
+              }
+              if (this.ctx && this.ctx.state === 'suspended') {
+                this.ctx.resume();
+              }
+            }
+
+            playBowDraw() {
+              if (!this.enabled) return;
+              this.init();
+              if (!this.ctx) return;
+              const now = this.ctx.currentTime;
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(110, now);
+              osc.frequency.exponentialRampToValueAtTime(210, now + 0.18);
+              gain.gain.setValueAtTime(0.08, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.2);
+            }
+
+            playArrowShoot(powerRatio) {
+              if (!this.enabled) return;
+              this.init();
+              if (!this.ctx) return;
+              const now = this.ctx.currentTime;
+
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sawtooth';
+              const baseFreq = 180 + powerRatio * 140;
+              osc.frequency.setValueAtTime(baseFreq, now);
+              osc.frequency.exponentialRampToValueAtTime(65, now + 0.16);
+              gain.gain.setValueAtTime(0.16, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.18);
+
+              const bufferSize = this.ctx.sampleRate * 0.22;
+              const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+              const data = buffer.getChannelData(0);
+              for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+              }
+              const noise = this.ctx.createBufferSource();
+              noise.buffer = buffer;
+              const filter = this.ctx.createBiquadFilter();
+              filter.type = 'bandpass';
+              filter.frequency.setValueAtTime(700 + powerRatio * 600, now);
+              const nGain = this.ctx.createGain();
+              nGain.gain.setValueAtTime(0.15, now);
+              nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+              noise.connect(filter);
+              filter.connect(nGain);
+              nGain.connect(this.ctx.destination);
+              noise.start(now);
+            }
+
+            playTargetHit(isBullseye, combo) {
+              if (!this.enabled) return;
+              this.init();
+              if (!this.ctx) return;
+              const now = this.ctx.currentTime;
+
+              const thud = this.ctx.createOscillator();
+              const thudGain = this.ctx.createGain();
+              thud.type = 'square';
+              thud.frequency.setValueAtTime(140, now);
+              thud.frequency.exponentialRampToValueAtTime(48, now + 0.1);
+              thudGain.gain.setValueAtTime(0.18, now);
+              thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+              thud.connect(thudGain);
+              thudGain.connect(this.ctx.destination);
+              thud.start(now);
+              thud.stop(now + 0.12);
+
+              const ding = this.ctx.createOscillator();
+              const dingGain = this.ctx.createGain();
+              ding.type = 'sine';
+              const pitchBoost = Math.min(combo * 45, 360);
+              const freq1 = (isBullseye ? 78   
